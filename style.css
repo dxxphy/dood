@@ -1,19 +1,29 @@
 /* 暗色主题样式 */
 
+.main-window {
+    background-color: transparent;
+}
+
+.main-window scrolledwindow,
+.main-window viewport {
+    background-color: transparent;
+}
+
 /* 顶栏 */
 .header-bar {
-    background-color: #4a4a4a;
+    background-color: rgba(38, 42, 45, 0.74);
     padding: 8px;
-    border-bottom: 1px solid #606060;
+    border-bottom: 1px solid rgba(210, 218, 224, 0.18);
 }
 
 .widget-mode {
-    border: 1px solid #686f75;
+    background-color: rgba(30, 34, 37, 0.62);
+    border: 1px solid rgba(210, 218, 224, 0.20);
     border-radius: 8px;
 }
 
 .widget-mode .header-bar {
-    background-color: #3f4549;
+    background-color: rgba(34, 39, 42, 0.78);
 }
 
 .drag-handle {
@@ -30,23 +40,24 @@
 
 /* 分区 */
 .task-section {
-    background-color: #3b3f42;
+    background-color: rgba(32, 36, 39, 0.58);
 }
 
 .task-list {
-    background-color: #3b3f42;
+    background-color: transparent;
 }
 
 /* 任务行 */
 .task-row {
     padding: 6px 8px;
-    border-bottom: 1px solid #505050;
+    border-bottom: 1px solid rgba(210, 218, 224, 0.12);
+    background-color: transparent;
 }
 .task-row:hover {
-    background-color: #505050;
+    background-color: rgba(255, 255, 255, 0.10);
 }
 .task-row.completed {
-    opacity: 0.5;
+    opacity: 0.62;
 }
 
 /* 删除按钮 */
@@ -58,7 +69,7 @@
     min-height: 24px;
 }
 .delete-btn:hover {
-    background-color: #c0392b;
+    background-color: rgba(192, 57, 43, 0.82);
     border-radius: 4px;
 }
 
@@ -71,15 +82,15 @@
     color: #e0e0e0;
 }
 .header-btn:hover {
-    background-color: #606060;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 /* 添加任务栏 */
 .add-bar,
 .inline-add {
-    background-color: #454545;
+    background-color: rgba(39, 44, 47, 0.66);
     padding: 8px;
-    border-bottom: 1px solid #606060;
+    border-bottom: 1px solid rgba(210, 218, 224, 0.14);
 }
 
 .inline-add button {
@@ -88,9 +99,13 @@
 
 /* 日历面板 */
 .calendar-panel {
-    background-color: #454545;
-    border-top: 1px solid #606060;
+    background-color: rgba(39, 44, 47, 0.62);
+    border-top: 1px solid rgba(210, 218, 224, 0.14);
     padding: 8px;
+}
+
+.calendar-panel calendar {
+    background-color: rgba(24, 28, 30, 0.46);
 }
 
 .empty-label {

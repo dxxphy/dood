@@ -12,8 +12,9 @@ WIDGET_WIDTH = 430
 
 class MainWindow(Gtk.ApplicationWindow):
     def __init__(self, app, task_store):
-        super().__init__(application=app, title="桌面待办")
+        super().__init__(application=app, title="dood")
         self.task_store = task_store
+        self._configure_transparency()
         self.set_default_size(WIDGET_WIDTH, 720)
         self.set_keep_above(False)
         self.set_accept_focus(True)
@@ -28,6 +29,13 @@ class MainWindow(Gtk.ApplicationWindow):
         self.pin_btn.set_active(True)
         self._refresh_all()
         GLib.timeout_add_seconds(300, self._on_periodic_refresh)
+
+    def _configure_transparency(self):
+        screen = self.get_screen()
+        visual = screen.get_rgba_visual()
+        if visual is not None:
+            self.set_visual(visual)
+        self.set_app_paintable(True)
 
     def _build_ui(self):
         self.get_style_context().add_class("main-window")
@@ -57,7 +65,7 @@ class MainWindow(Gtk.ApplicationWindow):
         hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
         hbox.get_style_context().add_class("header-bar")
 
-        title = Gtk.Label(label="桌面待办")
+        title = Gtk.Label(label="dood")
         title.set_hexpand(True)
         title.set_xalign(0)
         title.set_tooltip_text("拖动这里移动窗口")
