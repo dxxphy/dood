@@ -23,6 +23,7 @@ class TodoApp(Gtk.Application):
     def do_activate(self):
         if self.window is None:
             self._load_css()
+            self._load_icon()
             task_store = TaskStore()
             self.window = MainWindow(self, task_store)
             self.tray = TrayIcon(
@@ -45,6 +46,15 @@ class TodoApp(Gtk.Application):
                 provider,
                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
             )
+
+    def _load_icon(self):
+        icon_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "assets",
+            "calendar-smile.svg",
+        )
+        if os.path.exists(icon_path):
+            Gtk.Window.set_default_icon_from_file(icon_path)
 
     def _on_show_window(self):
         if self.window:
